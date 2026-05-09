@@ -1,0 +1,16 @@
+/wolt-pp-cli
+/build/stage/
+*.exe
+*.test
+*.out
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+dogfood-results.json
+.printing-press-tools-polish.json

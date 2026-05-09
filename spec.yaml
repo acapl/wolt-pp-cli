@@ -1,0 +1,116 @@
+name: wolt
+display_name: Wolt
+description: Wolt's full city-wide discovery feed in your terminal — browse, filter, sort, search, and track venues across Wolt's 975 markets without opening the app.
+cli_description: Browse, filter, sort, search, and track Wolt restaurant/venue discovery across 975 cities — local SQLite snapshots, daily diff, agent-native JSON, no auth.
+version: "0.1.0"
+kind: synthetic
+spec_source: sniffed
+http_transport: standard
+website_url: "https://wolt.com"
+category: marketplace
+base_url: "https://consumer-api.wolt.com"
+
+auth:
+  type: none
+
+config:
+  format: toml
+  path: "~/.config/wolt-pp-cli/config.toml"
+
+# Minimal resources so the spec validates; the real surface is hand-wired in Phase 3
+# from Wolt's public consumer API (no auth, no rate limit enforced — we self-cap at
+# 1 req/s by community convention). Three working endpoints on consumer-api.wolt.com:
+#   GET /v1/cities                                 -> 975 Wolt cities globally
+#   GET /v1/pages/restaurants?lat=X&lon=Y          -> full city venue feed (~3.8MB BG)
+#   GET /v1/pages/front?lat=X&lon=Y                -> curated front page
+resources:
+  cities:
+    description: "Wolt's global city directory (975 cities)"
+    endpoints:
+      list:
+        method: GET
+        path: "/v1/cities"
+        description: "List every Wolt city globally"
+        no_auth: true
+        response:
+          type: array
+          item: object
+  pages:
+    description: "Discovery pages: full city feed and curated front-page"
+    endpoints:
+      restaurants:
+        method: GET
+        path: "/v1/pages/restaurants"
+        description: "Full city discovery feed (1818 venues for Belgrade) by lat/lon"
+        no_auth: true
+        params:
+          - name: lat
+            type: float
+            required: true
+            description: "Latitude in decimal degrees"
+          - name: lon
+            type: float
+            required: true
+            description: "Longitude in decimal degrees"
+        response:
+          type: object
+          item: object
+      front:
+        method: GET
+        path: "/v1/pages/front"
+        description: "Curated front-page (categories + featured shelves) by lat/lon"
+        no_auth: true
+        params:
+          - name: lat
+            type: float
+            required: true
+            description: "Latitude in decimal degrees"
+          - name: lon
+            type: float
+            required: true
+            description: "Longitude in decimal degrees"
+        response:
+          type: object
+          item: object
+
+extra_commands:
+  - name: sync
+    description: "Sync a city: fetch /v1/pages/restaurants for the lat/lon and persist a snapshot of every venue"
+  - name: now
+    description: "Fused live filter+sort: --max-delivery, --min-rating, --category, --badge, --max-distance, --sort (T1 transcendence)"
+  - name: ls
+    description: "Alias of `now` for venue listing — also accepts --query for substring filter"
+  - name: track
+    description: "Favorites tracker: track add/remove/list/status with 7-day median delivery baseline (T2 transcendence)"
+  - name: changes
+    description: "Daily snapshot diff: appeared/disappeared online, delivery-time delta (T3 transcendence)"
+  - name: drift
+    description: "Per-venue trajectory: median + p90 delivery time, online-rate per day, ASCII sparkline (T4 transcendence)"
+  - name: rare
+    description: "Cuisines or venues that only N venues in the city carry today (T5 transcendence)"
+  - name: presence
+    description: "Cross-city venue lookup: find a chain across every synced Wolt city (T6 transcendence)"
+  - name: agent
+    description: "Agent brief — `agent brief --city <slug> --json` for top-N + open count + mix picks (T7 transcendence)"
+  - name: worth-it
+    description: "Filter to venues whose live delivery_estimate is within 10% of their 7-day median (T8 transcendence)"
+  - name: quietest-time
+    description: "Hour-of-day with historically lowest median delivery time for one venue (T9 transcendence)"
+  - name: cities
+    args: "list"
+    description: "Browse the global 975-city directory; --country filter; FTS search by name"
+  - name: categories
+    description: "Per-city cuisine categories (Belgrade has 24)"
+  - name: venues
+    args: "show <slug>"
+    description: "Single venue view: current online status + 7-day baseline"
+  - name: pick
+    description: "Random venue suggester (--technique mix/rating/delivery_time/random) — absorbed from what-to-eat"
+  - name: search
+    args: "<term>"
+    description: "FTS5 across synced venues with Serbian Latin-fold (Pistaći, Šumsko voće)"
+  - name: sql
+    args: "<select-statement>"
+    description: "Read-only SELECT against the local SQLite snapshot store"
+  - name: doctor
+    description: "Self-check: consumer-api reachability, SQLite writability, snapshot freshness"

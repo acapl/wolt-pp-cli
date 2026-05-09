@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-09T23:07:58.266381Z",
+  "printing_press_version": "4.2.1",
+  "api_name": "wolt",
+  "display_name": "Wolt",
+  "cli_name": "wolt-pp-cli",
+  "owner": "alex-plavljanic",
+  "printer_name": "Alex Plavljanic",
+  "spec_path": "/Users/alexplavljanic/printing-press/.runstate/alexplavljanic-14fe5467/runs/20260510-004608/research/wolt-spec.yaml",
+  "spec_format": "internal",
+  "spec_checksum": "sha256:f53682e92f46df55f59ae9d9027e4bd2f52c7a60e64bf53f378abe387f60731d",
+  "run_id": "20260510-004608",
+  "category": "marketplace",
+  "description": "Browse, filter, sort, search, and track Wolt restaurant/venue discovery across 975 cities — local SQLite snapshots, daily diff, agent-native JSON, no auth.",
+  "mcp_binary": "wolt-pp-mcp",
+  "mcp_tool_count": 3,
+  "mcp_public_tool_count": 3,
+  "mcp_ready": "full",
+  "api_version": "0.1.0",
+  "auth_type": "none",
+  "novel_features": [
+    {
+      "name": "Favorites tracker with baseline",
+      "command": "track",
+      "description": "Persist a list of favorite venues and check their current online status next to a 7-day median delivery time so you know if 'currently 45 min' is normal or unusual."
+    },
+    {
+      "name": "Daily snapshot diff",
+      "command": "changes",
+      "description": "Show which venues came online or went offline since a prior snapshot and which had material delivery-time changes."
+    },
+    {
+      "name": "Per-venue drift",
+      "command": "drift",
+      "description": "For one venue, show median and p90 delivery time, online-rate per day, and an ASCII sparkline of the last N days."
+    },
+    {
+      "name": "Rare cuisine surfacer",
+      "command": "rare",
+      "description": "List cuisines or venues that fewer than N venues in the city carry today."
+    },
+    {
+      "name": "Cross-city presence",
+      "command": "presence",
+      "description": "Find a venue or chain across every synced city; great for asking 'where in Serbia is McDonald's available right now?'"
+    },
+    {
+      "name": "Agent brief",
+      "command": "agent brief",
+      "description": "One stable JSON object with the top-10 venues by blended rating-and-speed score, current open count, snapshot age, and three stochastic-mix picks — designed for LLM ingestion."
+    },
+    {
+      "name": "Credible-fast filter",
+      "command": "worth-it",
+      "description": "Show only venues whose current delivery time is close to their 7-day median, filtering out spurious 'too good to be true' outliers about to balloon."
+    },
+    {
+      "name": "Quietest-time recommender",
+      "command": "quietest-time",
+      "description": "For one venue, returns the hour-of-day with the historically lowest median delivery time over the last 14 days."
+    }
+  ]
+}

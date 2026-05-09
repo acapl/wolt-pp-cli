@@ -1,0 +1,67 @@
+{
+  "api_name": "wolt",
+  "base_url": "https://consumer-api.wolt.com",
+  "description": "Wolt's full city-wide discovery feed in your terminal — browse, filter, sort, search, and track venues across Wolt's 975 markets without opening the app.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "none"
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "cities_list",
+      "description": "List every Wolt city globally. Returns array of object.",
+      "method": "GET",
+      "path": "/v1/cities",
+      "no_auth": true,
+      "params": []
+    },
+    {
+      "name": "pages_front",
+      "description": "Curated front-page (categories + featured shelves) by lat/lon. Required: lat, lon. Returns the object.",
+      "method": "GET",
+      "path": "/v1/pages/front",
+      "no_auth": true,
+      "params": [
+        {
+          "name": "lat",
+          "type": "float",
+          "location": "query",
+          "description": "Latitude in decimal degrees",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "type": "float",
+          "location": "query",
+          "description": "Longitude in decimal degrees",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "pages_restaurants",
+      "description": "Full city discovery feed (1818 venues for Belgrade) by lat/lon. Required: lat, lon. Returns the object.",
+      "method": "GET",
+      "path": "/v1/pages/restaurants",
+      "no_auth": true,
+      "params": [
+        {
+          "name": "lat",
+          "type": "float",
+          "location": "query",
+          "description": "Latitude in decimal degrees",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "type": "float",
+          "location": "query",
+          "description": "Longitude in decimal degrees",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
